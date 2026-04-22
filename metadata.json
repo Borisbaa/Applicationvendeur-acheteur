@@ -1,0 +1,6 @@
+{
+  "name": "EasyConnect",
+  "description": "Une application mobile intuitive qui relie directement les vendeurs et les acheteurs dans un marché dynamique. Découvrez des produits locaux, passez des commandes via QR Code et échangez directement avec les commerçants.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["E-commerce", "QR Code Generation", "AI Recommendations", "Direct Chat"]
+}

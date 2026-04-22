@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user of the platform (buyer or seller).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["buyer", "seller"] },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Represents a store created by a seller.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "name": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "idCardUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "name", "phoneNumber", "idCardUrl", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product listed by a seller in a specific store.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "storeId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "imageUrls": { "type": "array", "items": { "type": "string" } },
+        "stock": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "storeId", "name", "price", "category", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A purchase request made by a buyer for a store's products.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "storeId": { "type": "string" },
+        "productIds": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"] },
+        "totalPrice": { "type": "number" },
+        "qrCodeData": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "sellerId", "storeId", "productIds", "status", "totalPrice", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message between buyer and seller.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/stores/{storeId}": {
+      "schema": "Store",
+      "description": "Seller stores."
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Global product catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Purchase records."
+    },
+    "/chats/{chatId}": {
+      "schema": { "type": "object", "properties": { "participants": { "type": "array" }, "lastMessage": { "type": "string" } } },
+      "description": "Chat sessions."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Individual messages in a chat."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-soft: #F9F7F2;
+  --color-brand-primary: #D4A373;
+  --color-brand-secondary: #FAEDCD;
+  --color-brand-accent: #CCD5AE;
+  --color-brand-dark: #2F3E46;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-soft text-brand-dark font-sans;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+.soft-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20;
+}
